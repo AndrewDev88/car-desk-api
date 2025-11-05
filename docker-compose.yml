@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    container_name: car-desk-api
+    env_file:
+      - ./.env.docker
+    ports:
+      - '3000:3000'
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    container_name: car-desk-db
+    restart: always
+    env_file:
+      - ./.env.docker
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_car_desk:/var/lib/postgresql/data
+
+volumes:
+  db_car_desk:
+  uploads:
