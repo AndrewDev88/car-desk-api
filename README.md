@@ -56,7 +56,7 @@ DB_HOST=db
 DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=postgres
-DB_NAME=auto_desk
+DB_NAME=car_desk
 DB_SYNCHRONIZE=true
 
 JWT_ACCESS_SECRET=docker_access_secret
